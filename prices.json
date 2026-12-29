@@ -1,0 +1,679 @@
+{
+ "updated": "2026-12-29",
+ "source": "Rise Product Hub",
+ "alc": {
+  "review": 299,
+  "injection": 78
+ },
+ "memberDiscount": 0.2,
+ "tiers": {
+  "optimize": {
+   "fee": 199,
+   "incl": null,
+   "inj": 12
+  },
+  "core": {
+   "fee": 129,
+   "incl": 4,
+   "inj": 4
+  },
+  "lite": {
+   "fee": 59,
+   "incl": 2,
+   "inj": 0
+  }
+ },
+ "meds": [
+  [
+   "Semaglutide 2.5mg/ml 2ml (5mg total)",
+   "GLP-1",
+   344.5,
+   275.6,
+   12
+  ],
+  [
+   "Semaglutide 2.5mg/ml 4ml (10mg total)",
+   "GLP-1",
+   481.0,
+   384.8,
+   12
+  ],
+  [
+   "Tirzepatide 10mg 3ml",
+   "GLP-1",
+   481.0,
+   384.8,
+   12
+  ],
+  [
+   "Tirzepatide 13.2mg 2mL",
+   "GLP-1",
+   448.5,
+   358.8,
+   12
+  ],
+  [
+   "Tirzepatide 18mg/ml 3ml",
+   "GLP-1",
+   962.0,
+   769.6,
+   12
+  ],
+  [
+   "Tirzepatide 20mg 3ml",
+   "GLP-1",
+   747.5,
+   598.0,
+   12
+  ],
+  [
+   "Tirzepatide 26.4mg 2mL",
+   "GLP-1",
+   949.0,
+   759.2,
+   12
+  ],
+  [
+   "Weight Loss Medication 18mg/ml 4ml",
+   "GLP-1",
+   1248.0,
+   998.4,
+   12
+  ],
+  [
+   "Weight Loss Medication 20mg/ml 3ml",
+   "GLP-1",
+   718.0,
+   574.4,
+   12
+  ],
+  [
+   "Clomiphene Capsules #30",
+   "Hormone (other)",
+   71.5,
+   57.2,
+   12
+  ],
+  [
+   "Clomiphene Capsules #90",
+   "Hormone (other)",
+   172.9,
+   138.32,
+   4
+  ],
+  [
+   "Enclomiphene 12.5mg Capsules #30",
+   "Hormone (other)",
+   85.8,
+   68.64,
+   12
+  ],
+  [
+   "Enclomiphene 25mg Capsules #30",
+   "Hormone (other)",
+   172.9,
+   138.32,
+   12
+  ],
+  [
+   "Estradiol 30",
+   "Hormone (other)",
+   67.6,
+   54.08,
+   12
+  ],
+  [
+   "Estradiol 60",
+   "Hormone (other)",
+   119.6,
+   95.68,
+   6
+  ],
+  [
+   "Estradiol 90",
+   "Hormone (other)",
+   135.2,
+   108.16,
+   4
+  ],
+  [
+   "Omnitrope (HGH) 5mg/ml 5.8mg Vial",
+   "Hormone (other)",
+   715.0,
+   572.0,
+   12
+  ],
+  [
+   "Pellets - Female",
+   "Hormone (other)",
+   292.5,
+   234.0,
+   12
+  ],
+  [
+   "Pellets - Male",
+   "Hormone (other)",
+   455.0,
+   364.0,
+   12
+  ],
+  [
+   "Pregnyl 10000IU vial",
+   "Hormone (other)",
+   416.0,
+   332.8,
+   12
+  ],
+  [
+   "Progesterone 100 / 150 Mg Ir Capsule 30",
+   "Hormone (other)",
+   71.5,
+   57.2,
+   12
+  ],
+  [
+   "Progesterone 100 / 150 Mg Ir Capsule 60",
+   "Hormone (other)",
+   118.3,
+   94.64,
+   6
+  ],
+  [
+   "Progesterone 100 / 150 Mg Ir Capsule 90",
+   "Hormone (other)",
+   135.2,
+   108.16,
+   4
+  ],
+  [
+   "Progesterone 200 / 250 Mg Ir Capsule 30",
+   "Hormone (other)",
+   71.5,
+   57.2,
+   12
+  ],
+  [
+   "Progesterone 200 / 250 Mg Ir Capsule 60",
+   "Hormone (other)",
+   128.7,
+   102.96,
+   6
+  ],
+  [
+   "Progesterone 200 / 250 Mg Ir Capsule 90",
+   "Hormone (other)",
+   144.3,
+   115.44,
+   4
+  ],
+  [
+   "Progesterone 200 / 300 Mg Rdt Tablet 30",
+   "Hormone (other)",
+   78.65,
+   62.92,
+   12
+  ],
+  [
+   "Progesterone 200 / 300 Mg Rdt Tablet 60",
+   "Hormone (other)",
+   135.2,
+   108.16,
+   6
+  ],
+  [
+   "Progesterone 200 / 300 Mg Rdt Tablet 90",
+   "Hormone (other)",
+   159.9,
+   127.92,
+   4
+  ],
+  [
+   "Progesterone 200 mg IR capsule 120",
+   "Hormone (other)",
+   159.9,
+   127.92,
+   3
+  ],
+  [
+   "Progesterone 300 Mg Ir Capsule 30",
+   "Hormone (other)",
+   78.65,
+   62.92,
+   12
+  ],
+  [
+   "Progesterone 300 Mg Ir Capsule 60",
+   "Hormone (other)",
+   135.2,
+   108.16,
+   6
+  ],
+  [
+   "Progesterone 300 Mg Ir Capsule 90",
+   "Hormone (other)",
+   159.9,
+   127.92,
+   4
+  ],
+  [
+   "Progesterone 400 Mg Ir Capsule 30",
+   "Hormone (other)",
+   85.8,
+   68.64,
+   12
+  ],
+  [
+   "Progesterone 400 Mg Ir Capsule 60",
+   "Hormone (other)",
+   146.9,
+   117.52,
+   6
+  ],
+  [
+   "Progesterone 400 Mg Ir Capsule 90",
+   "Hormone (other)",
+   166.4,
+   133.12,
+   4
+  ],
+  [
+   "Progesterone 50 / 100 Mg Rdt Tablet (RV) 30",
+   "Hormone (other)",
+   75.4,
+   60.32,
+   12
+  ],
+  [
+   "Progesterone 50 / 100 Mg Rdt Tablet (RV) 60",
+   "Hormone (other)",
+   128.7,
+   102.96,
+   6
+  ],
+  [
+   "Progesterone 50 / 100 Mg Rdt Tablet (RV) 90",
+   "Hormone (other)",
+   144.3,
+   115.44,
+   4
+  ],
+  [
+   "Progesterone 50 Mg Ir Capsule 30",
+   "Hormone (other)",
+   67.6,
+   54.08,
+   12
+  ],
+  [
+   "Progesterone 50 Mg Ir Capsule 60",
+   "Hormone (other)",
+   77.35,
+   61.88,
+   6
+  ],
+  [
+   "Progesterone 50mg IR #60",
+   "Hormone (other)",
+   118.95,
+   95.16,
+   6
+  ],
+  [
+   "Methylene Blue 10mg #60",
+   "Oral and other Rx",
+   130.0,
+   104.0,
+   6
+  ],
+  [
+   "Naltrexone oral 30 capsules",
+   "Oral and other Rx",
+   100.1,
+   80.08,
+   12
+  ],
+  [
+   "Naltrexone oral 90 capsules",
+   "Oral and other Rx",
+   204.1,
+   163.28,
+   12
+  ],
+  [
+   "AOD Troches #90",
+   "Peptide",
+   422.5,
+   338.0,
+   4
+  ],
+  [
+   "BPC-157 500mcg #60",
+   "Peptide",
+   156.0,
+   124.8,
+   6
+  ],
+  [
+   "BPC-157 Chewable Tablet",
+   "Peptide",
+   201.5,
+   161.2,
+   12
+  ],
+  [
+   "CJC #60",
+   "Peptide",
+   221.0,
+   176.8,
+   6
+  ],
+  [
+   "CJC 2mL",
+   "Peptide",
+   283.4,
+   226.72,
+   12
+  ],
+  [
+   "Dihexa 2.5mg #60",
+   "Peptide",
+   162.5,
+   130.0,
+   6
+  ],
+  [
+   "GHK-Cu 15mg troche",
+   "Peptide",
+   266.5,
+   213.2,
+   12
+  ],
+  [
+   "Gonadorelin 500mcg troche #30",
+   "Peptide",
+   247.0,
+   197.6,
+   12
+  ],
+  [
+   "Gonadorelin 500mcg troche #90",
+   "Peptide",
+   481.0,
+   384.8,
+   4
+  ],
+  [
+   "Gonadorelin, Lyophilized 1mg Vial",
+   "Peptide",
+   98.8,
+   79.04,
+   12
+  ],
+  [
+   "Gonadorelin, Lyophilized 2mg Vial",
+   "Peptide",
+   176.8,
+   141.44,
+   12
+  ],
+  [
+   "KPV 500mcg",
+   "Peptide",
+   149.5,
+   119.6,
+   12
+  ],
+  [
+   "MOTS-C",
+   "Peptide",
+   448.5,
+   358.8,
+   12
+  ],
+  [
+   "Pinealon 4mg/ml 5ml (20mg) Premixed Vial",
+   "Peptide",
+   533.0,
+   426.4,
+   12
+  ],
+  [
+   "Selank N-Acetyl 7.5mg/ml 6mL",
+   "Peptide",
+   188.5,
+   150.8,
+   12
+  ],
+  [
+   "Semax/ Selank 6ml",
+   "Peptide",
+   260.0,
+   208.0,
+   12
+  ],
+  [
+   "Sermorelin 600mcg mini troche (#30)",
+   "Peptide",
+   124.8,
+   99.84,
+   12
+  ],
+  [
+   "Sermorelin 600mcg mini troche (#90)",
+   "Peptide",
+   377.0,
+   301.6,
+   12
+  ],
+  [
+   "Sermorelin 9mg (lyophilized vial)",
+   "Peptide",
+   344.5,
+   275.6,
+   12
+  ],
+  [
+   "Sermorelin Injectable Solution 3mg/ml 5ml vial",
+   "Peptide",
+   474.5,
+   379.6,
+   12
+  ],
+  [
+   "TB-4 Frag 500mcg #60",
+   "Peptide",
+   156.0,
+   124.8,
+   6
+  ],
+  [
+   "TB500",
+   "Peptide",
+   344.5,
+   275.6,
+   12
+  ],
+  [
+   "GHK-CU cream 30mL",
+   "Sexual health and aesthetic",
+   71.5,
+   57.2,
+   12
+  ],
+  [
+   "Scream Cream",
+   "Sexual health and aesthetic",
+   104.0,
+   83.2,
+   12
+  ],
+  [
+   "Estradiol/Testosterone Cream 30",
+   "Testosterone",
+   71.5,
+   57.2,
+   12
+  ],
+  [
+   "Testosterone 10 / 20 Mg/Gm Cream 30",
+   "Testosterone",
+   66.3,
+   53.04,
+   12
+  ],
+  [
+   "Testosterone 10 / 20 Mg/Gm Cream 60",
+   "Testosterone",
+   118.95,
+   95.16,
+   6
+  ],
+  [
+   "Testosterone 10 / 20 Mg/Gm Cream 90",
+   "Testosterone",
+   135.2,
+   108.16,
+   4
+  ],
+  [
+   "Testosterone 200 / 250 Mg/Gm Cream 30",
+   "Testosterone",
+   92.3,
+   73.84,
+   12
+  ],
+  [
+   "Testosterone 200 / 250 Mg/Gm Cream 60",
+   "Testosterone",
+   153.4,
+   122.72,
+   6
+  ],
+  [
+   "Testosterone 200 / 250 Mg/Gm Cream 90",
+   "Testosterone",
+   172.9,
+   138.32,
+   4
+  ],
+  [
+   "Testosterone 200mg/g Cream 180",
+   "Testosterone",
+   263.9,
+   211.12,
+   2
+  ],
+  [
+   "Testosterone 20mg troches #30",
+   "Testosterone",
+   67.6,
+   54.08,
+   12
+  ],
+  [
+   "Testosterone 20mg troches #60",
+   "Testosterone",
+   118.95,
+   95.16,
+   6
+  ],
+  [
+   "Testosterone 20mg troches #90",
+   "Testosterone",
+   135.2,
+   108.16,
+   4
+  ],
+  [
+   "Testosterone 250 Mg/Gm Cream 180",
+   "Testosterone",
+   289.9,
+   231.92,
+   2
+  ],
+  [
+   "Testosterone 4 / 8 Mg/Gm Cream 30",
+   "Testosterone",
+   66.3,
+   53.04,
+   12
+  ],
+  [
+   "Testosterone 4 / 8 Mg/Gm Cream 60",
+   "Testosterone",
+   118.95,
+   95.16,
+   6
+  ],
+  [
+   "Testosterone 4 / 8 Mg/Gm Cream 90",
+   "Testosterone",
+   135.85,
+   108.68,
+   4
+  ],
+  [
+   "Testosterone Cypionate Injection (100mg/ml) 5mL",
+   "Testosterone",
+   66.0,
+   52.8,
+   12
+  ],
+  [
+   "Testosterone Cypionate Injection (200 mg/mL 10 mL)",
+   "Testosterone",
+   113.1,
+   90.48,
+   12
+  ],
+  [
+   "Testosterone Cypionate Injection (200 mg/ml 5 ml)",
+   "Testosterone",
+   58.5,
+   46.8,
+   12
+  ],
+  [
+   "B12 5mg/ml 10ml",
+   "Wellness injectable",
+   143.0,
+   114.4,
+   12
+  ],
+  [
+   "Glutathione",
+   "Wellness injectable",
+   162.5,
+   130.0,
+   12
+  ],
+  [
+   "Glutathione 200 mg/mL 10 mL",
+   "Wellness injectable",
+   149.5,
+   119.6,
+   12
+  ],
+  [
+   "Immune Boost 30mL",
+   "Wellness injectable",
+   286.0,
+   228.8,
+   12
+  ],
+  [
+   "NAD+ 10 mL vial",
+   "Wellness injectable",
+   162.5,
+   130.0,
+   12
+  ],
+  [
+   "NAD+ 200 mg/mL (5mL vial)",
+   "Wellness injectable",
+   162.5,
+   130.0,
+   12
+  ]
+ ]
+}

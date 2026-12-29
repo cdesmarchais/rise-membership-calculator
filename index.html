@@ -207,7 +207,7 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
       <h2 class="hero">Find <em>your fit.</em></h2>
       <div class="deck" id="deck" aria-live="polite"></div>
       <div class="dots" id="dots" aria-hidden="true"></div>
-      <p class="fithint">Swipe to see the next membership</p>
+      <p class="fithint">Swipe left for the next membership, right to go back</p>
     </div>
   </section>
 
@@ -338,6 +338,16 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
       setTimeout(function(){ busy = false; }, 380);
     }, 240);
   }
+  // swiping right brings the previous card back in from the right, on top of the deck
+  function back(){
+    if(busy) return; busy = true;
+    var i = (DTOP - 1 + ORDER.length) % ORDER.length, c = deck.children[i];
+    c.classList.add("drag"); c.style.zIndex = 20;
+    c.style.transform = "translate(120%,30px) rotate(14deg)";
+    c.offsetWidth; c.classList.remove("drag");
+    DTOP = i; layDeck(); c.style.zIndex = 20;
+    setTimeout(function(){ layDeck(); busy = false; }, 480);
+  }
   // swipe: the top card follows the finger and the next card rises behind it
   var drag = null;
   deck.addEventListener("pointerdown", function(e){
@@ -355,7 +365,7 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
     if(!drag.on) return;
     e.preventDefault();
     drag.c.style.transform = "translate(" + drag.dx + "px," + (Math.abs(drag.dx) * 0.04) + "px) rotate(" + (drag.dx / 28) + "deg)";
-    var f = Math.min(1, Math.abs(drag.dx) / 220), n = deck.children[(DTOP + 1) % ORDER.length];
+    var f = drag.dx < 0 ? Math.min(1, -drag.dx / 220) : 0, n = deck.children[(DTOP + 1) % ORDER.length];
     n.classList.add("drag");
     n.style.transform = "translate(0," + (-30 + 30 * f) + "px) scale(" + (0.955 + 0.045 * f) + ")";
     n.style.setProperty("--dim", (0.42 * (1 - f)).toFixed(3));
@@ -366,11 +376,11 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
     if(!d.on) return;
     d.c.classList.remove("drag");
     var fast = Math.abs(d.dx) > 40 && (Date.now() - d.t) < 300;
-    if(Math.abs(d.dx) > 90 || fast) shuffle(d.dx < 0 ? -1 : 1); else layDeck();
+    if(Math.abs(d.dx) > 90 || fast){ if(d.dx < 0) shuffle(-1); else { layDeck(); back(); } } else layDeck();
   }
   window.addEventListener("pointerup", endDrag); window.addEventListener("pointercancel", endDrag);
   document.addEventListener("keydown", function(e){
-    if(S.stage === "fit" && (e.key === "ArrowRight" || e.key === "ArrowLeft")){ e.preventDefault(); shuffle(e.key === "ArrowRight" ? 1 : -1); }
+    if(S.stage === "fit" && (e.key === "ArrowRight" || e.key === "ArrowLeft")){ e.preventDefault(); if(e.key === "ArrowRight") shuffle(-1); else back(); }
   });
   deck.addEventListener("click", function(e){
     var b = e.target.closest("[data-go]"); if(!b) return;

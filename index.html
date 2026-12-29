@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rise">
+<meta name="theme-color" content="#0C0000">
 <title>Rise Health · Membership vs à la carte</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lexend@5/index.css">
 <style>
@@ -14,9 +18,12 @@
   --line:rgba(255,255,255,.12); --panel:rgba(255,255,255,.05);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--ink)}
+html{background:#000}
 body{margin:0;min-height:100vh;color:var(--fg);font-family:"Lexend Variable","Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300;line-height:1.4;
-  background:linear-gradient(155deg,var(--ink) 0%,var(--ink2) 45%,var(--rust) 80%,var(--ember) 100%) fixed;-webkit-font-smoothing:antialiased}
+  background:transparent;-webkit-font-smoothing:antialiased}
+/* warm glow from the bottom centre that fades to pure black at every edge, so TV letterbox bars disappear */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 70% 85% at 50% 100%,rgba(138,58,28,.95) 0%,rgba(90,29,20,.75) 30%,rgba(30,9,7,.6) 60%,#000 100%)}
 button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1320px;margin:0 auto;padding:28px clamp(20px,3vw,48px)}
 header{display:flex;align-items:center;gap:18px;margin-bottom:36px}
@@ -87,12 +94,26 @@ td.xt{color:var(--orange)!important;border-top:1px solid rgba(234,130,46,.45);bo
 td.xl{border-bottom:1px solid rgba(234,130,46,.45)!important;border-radius:0 0 12px 12px}
 td.xw.val{color:var(--orange)!important}
 .sub .inc-hl{color:var(--peach);font-weight:400}
+@media (max-height:900px) and (min-width:900px){
+  .wrap{padding-top:18px;padding-bottom:12px}
+  header{margin-bottom:18px}
+  .block+.block{margin-top:20px}
+  .rtop{margin-bottom:10px}
+  table{margin-top:16px}
+  th,td{padding-top:9px;padding-bottom:9px}
+  tr.total td{padding-top:12px}
+  tr.xh td{padding-top:16px}
+  tr.x td{padding-top:6px;padding-bottom:6px}
+  .perk{margin-top:12px}
+  .plan .why{margin-bottom:16px}
+  .feat div{padding:10px 0}
+}
 .also{margin:18px 0 0;font-size:13px;color:var(--faint)}
 
 /* find your fit */
 #fit[hidden],#main[hidden],#app[hidden],#home[hidden]{display:none}
 #home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;cursor:pointer;
-  background:radial-gradient(120% 120% at 100% 100%,rgba(138,58,28,.85) 0%,rgba(90,29,20,.55) 30%,rgba(12,0,0,0) 70%),var(--ink)}
+  background:transparent}
 #home img{width:clamp(180px,22vw,320px);height:auto;display:block}
 #enter{background:none;border:0;padding:10px 18px;cursor:pointer;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.38);transition:color .3s;animation:breathe 3.2s ease-in-out infinite}
 #enter:hover,#enter:focus-visible{color:rgba(255,255,255,.85);outline:none;animation:none}
@@ -387,6 +408,19 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
     TIERS.maint.feat = [["Labs + provider review", usd(REVIEW) + " each"],["Body composition test","Every follow-up"],["Wellness injection", usd(INJ) + " each"]];
     S.meds = []; drawFit(); render();
   }
+  /* scale the tool so it always fits the screen height (TV mirroring) */
+  var app = $("app");
+  function fit(){
+    if(S.stage === "home"){ app.style.zoom = ""; app.style.width = ""; return; }
+    app.style.zoom = 1; app.style.width = "";
+    var h = app.scrollHeight, vh = window.innerHeight;
+    var s = Math.max(0.6, Math.min(1, (vh - 4) / h));
+    if(s < 1){ app.style.zoom = s; app.style.width = (window.innerWidth / s) + "px"; }
+  }
+  var _render = render;
+  render = function(){ _render(); requestAnimationFrame(fit); };
+  window.addEventListener("resize", function(){ requestAnimationFrame(fit); });
+  window.addEventListener("orientationchange", function(){ setTimeout(fit, 300); });
   render();
   fetch("prices.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(apply).catch(function(){});
 })();

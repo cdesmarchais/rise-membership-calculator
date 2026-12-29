@@ -340,13 +340,15 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
   }
   // swiping right brings the previous card back in from the right, on top of the deck
   function back(){
+    // the exact reverse of shuffle(): the card at the back slides out to the left (where it went), then lands back on top
     if(busy) return; busy = true;
     var i = (DTOP - 1 + ORDER.length) % ORDER.length, c = deck.children[i];
-    c.classList.add("drag"); c.style.zIndex = 20;
-    c.style.transform = "translate(120%,30px) rotate(14deg)";
-    c.offsetWidth; c.classList.remove("drag");
-    DTOP = i; layDeck(); c.style.zIndex = 20;
-    setTimeout(function(){ layDeck(); busy = false; }, 480);
+    c.style.zIndex = 0;
+    c.style.transform = "translate(-120%,30px) rotate(-14deg)";
+    setTimeout(function(){
+      c.style.zIndex = 20; DTOP = i; layDeck(); c.style.zIndex = 20;
+      setTimeout(function(){ c.style.zIndex = 10; busy = false; }, 380);
+    }, 240);
   }
   // swipe: the top card follows the finger and the next card rises behind it
   var drag = null;

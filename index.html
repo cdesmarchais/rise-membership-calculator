@@ -292,7 +292,7 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
   });
 
   /* home */
-  $("home").addEventListener("click", function(){ S.stage = "fit"; render(); window.scrollTo(0, 0); });
+  $("home").addEventListener("click", function(){ S.stage = "fit"; render(); window.scrollTo(0, 0); loadPrices(); });
   document.addEventListener("keydown", function(e){ if(S.stage === "home" && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); S.stage = "fit"; render(); } });
 
   /* left controls */
@@ -367,7 +367,7 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
   if(window.visualViewport){ visualViewport.addEventListener("resize", sizePick); visualViewport.addEventListener("scroll", sizePick); }
   $("meds").addEventListener("change", function(e){ var s = e.target.closest("select"); if(!s) return; S.meds[+s.dataset.r].f = +s.value; render(); });
   $("meds").addEventListener("click", function(e){ var b = e.target.closest(".x"); if(!b) return; S.meds.splice(+b.dataset.r, 1); render(); });
-  function restart(){ fresh(); if(!picker.hidden) closePick(); render(); window.scrollTo(0, 0); }
+  function restart(){ fresh(); if(!picker.hidden) closePick(); render(); window.scrollTo(0, 0); loadPrices(); }
   $("reset").addEventListener("click", restart);
   $("reset2").addEventListener("click", restart);
 
@@ -461,7 +461,7 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
     Object.keys(P.tiers || {}).forEach(function(k){ var x = P.tiers[k], t = TIERS[k]; if(!t) return;
       t.fee = x.fee; t.inj = x.inj; t.incl = x.incl == null ? Infinity : x.incl; });
     TIERS.maint.feat = [["Labs + provider review", usd(REVIEW) + " each"],["Body composition test","Every follow-up"],["Wellness injection", usd(INJ) + " each"]];
-    S.meds = []; drawFit(); render();
+    drawFit(); render();
   }
   /* scale the tool so it always fits the screen height (TV mirroring).
      The height is remembered so the on-screen keyboard does not make the page shrink and jump. */
@@ -491,7 +491,13 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
   window.addEventListener("orientationchange", function(){ baseW = 0; setTimeout(fit, 350); });
 
   render();
-  fetch("prices.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(apply).catch(function(){});
+  // latest prices pushed from the Product Hub (via /api/prices), else the prices.json that ships with the site
+  function getJSON(u){ return fetch(u, {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+  function loadPrices(){
+    getJSON("/api/prices").catch(function(){ return getJSON("prices.json"); })
+      .then(function(P){ if(S.stage === "main" && S.meds.length) return; apply(P); }).catch(function(){});
+  }
+  loadPrices();
 })();
 </script>
 </body>

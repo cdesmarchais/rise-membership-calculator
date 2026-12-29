@@ -88,6 +88,7 @@ thead th{font-weight:400;font-size:19px;border-bottom:1px solid rgba(255,255,255
 thead th small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:2px}
 td.na{color:var(--faint)}
 td.inc{color:var(--peach)}
+small.cn{display:block;font-size:12px;color:var(--faint);font-weight:300;margin-top:2px}
 tr.total td{border-bottom:0;padding-top:20px;font-size:clamp(28px,2.8vw,40px);font-weight:400}
 tr.total td:first-child{font-size:16px}
 tr.mo td{padding-top:0;border-bottom:0;color:var(--muted);font-size:14px}
@@ -213,7 +214,6 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
         <p class="sub" id="sub"></p>
         <div id="perk"></div>
         <div id="cmp"></div>
-        <p class="also" id="also"></p>
       </div>
     </section>
   </div>
@@ -325,6 +325,10 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
     else if(e.key === "Escape"){ q.value = ""; drawDD(); }
   });
   dd.addEventListener("mousedown", function(e){ e.preventDefault(); });
+  // scrolling the results (not typing) closes the keyboard so the whole list is visible; the list stays open
+  function dropKeyboard(){ if(document.activeElement === q) q.blur(); }
+  dd.addEventListener("touchmove", dropKeyboard, {passive:true});
+  dd.addEventListener("scroll", dropKeyboard, {passive:true});
   dd.addEventListener("click", function(e){ var o = e.target.closest(".opt"); if(o) pick(+o.dataset.k); });
   document.addEventListener("click", function(e){ if(!e.target.closest(".search")){ dd.hidden = true; q.setAttribute("aria-expanded", "false"); } });
   $("meds").addEventListener("change", function(e){ var s = e.target.closest("select"); if(!s) return; S.meds[+s.dataset.r].f = +s.value; render(); });
@@ -393,6 +397,7 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
       var list = gets.length > 1 ? gets.slice(0, -1).join(", ") + " and " + gets[gets.length - 1] : gets[0];
       $("sub").innerHTML = "About " + usd(-diff / 12) + " a month less than " + t.name + ", but " + t.name + " also includes <b class=\"inc-hl\">" + list + "</b>."; }
     $("perk").innerHTML = t.inj && W !== 2 ? '<div class="perk"><b>+ ' + usd(t.inj * INJ) + '</b> in wellness injections with ' + t.name + '<span>' + t.inj + ' a year at ' + usd(INJ) + '</span></div>' : '';
+    function note(s){ return '<small class="cn">' + s + '</small>'; }
     function c(k, v, cls){ return '<td class="' + (cls || '') + (W === k ? ' win' : '') + '">' + v + '</td>'; }
     var has = S.meds.length;
     $("cmp").innerHTML = '<table><thead><tr><th></th>' +
@@ -400,8 +405,11 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
       '<th class="' + (W === 2 ? 'win' : '') + '"><small>' + (W === 2 ? 'Lower cost' : 'Pay as you go') + '</small>À la carte</th></tr></thead><tbody>' +
       '<tr class="bfrow"><td>Best for you if</td>' + c(1, esc(t.why)) + c(2, esc(TIERS.maint.why)) + '</tr>' +
       '<tr><td>Membership</td>' + c(1, usd(t.fee * 12)) + c(2, '—', 'na') + '</tr>' +
-      '<tr><td>' + S.visits + ' labs + provider review' + (S.visits === 1 ? '' : 's') + '</td>' + c(1, m.extra ? usd(m.extra) : 'Included', m.extra ? '' : 'inc') + c(2, usd(a.rev)) + '</tr>' +
-      '<tr><td>Prescriptions</td>' + c(1, has ? usd(m.rx) : '—', has ? '' : 'na') + c(2, has ? usd(a.rx) : '—', has ? '' : 'na') + '</tr>' +
+      '<tr><td>' + S.visits + ' labs + provider review' + (S.visits === 1 ? '' : 's') + '</td>' +
+        c(1, m.extra ? usd(m.extra) + note(t.incl + ' included, extra at ' + usd(REVIEW) + ' each') : 'Included', m.extra ? '' : 'inc') +
+        c(2, usd(a.rev) + note(usd(REVIEW) + ' each')) + '</tr>' +
+      '<tr><td>Prescriptions</td>' + c(1, has ? usd(m.rx) + note(Math.round(MEMBER_OFF * 100) + '% off') : '—', has ? '' : 'na') +
+        c(2, has ? usd(a.rx) + note('Full price') : '—', has ? '' : 'na') + '</tr>' +
       '<tr class="total"><td>Per year</td>' + c(1, usd(m.total)) + c(2, usd(a.total)) + '</tr>' +
       '<tr class="mo"><td>Per month</td>' + c(1, usd(m.total / 12)) + c(2, usd(a.total / 12)) + '</tr>' +
       (W === 2
@@ -410,7 +418,7 @@ tr.bfrow td:first-child{text-align:left;font-size:11px;letter-spacing:.12em;text
         : '<tr class="xh"><td>Also included</td>' + c(1, '') + c(2, '') + '</tr>' + extras(t).map(function(r){
             return '<tr class="x"><td>' + r[0] + '</td>' + c(1, r[1], r[3] ? 'val' : (r[1] === '—' ? 'na' : '')) + c(2, r[2], r[2] === '—' ? 'na' : '') + '</tr>'; }).join('')) +
       '</tbody></table>';
-    $("also").textContent = "Members save " + Math.round(MEMBER_OFF * 100) + "% on prescriptions. À la carte labs + provider reviews are " + usd(REVIEW) + " each. Prices as of " + UPDATED + ".";
+
   }
   /* prices from the Rise Product Hub export */
   function apply(P){
